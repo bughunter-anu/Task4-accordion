@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapped Accordion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">User Data Accordion</h2>
+  <div class="accordion" id="userAccordion">
+    <!-- Accordion items will be injected here -->
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Array of user objects
+const userData = [
+  { name: "Sakshi", image:"FRONTEND1.jpg", description: "Creative frontend developer with a love for UI polish." },
+  { name: "Ravi", image:"mern2.jpg", description: "Backend expert working with Django and REST APIs." },
+  { name: "Meera", image:"cretive3.jpg", description: "Passionate about animations and interactive design." },
+  { name: "Amit", image:"API4.jpg", description: "Database and API integration specialist." },
+  { name: "Sara", image:"responsive&adaptive.jpg", description: "Responsive layout and accessibility champion." }
+];
+
+// Mapping logic to render accordion items
+const accordionContainer = document.getElementById("userAccordion");
+
+userData.forEach((user, index) => {
+  const item = document.createElement("div");
+  item.className = "accordion-item";
+  item.innerHTML = `
+    <h2 class="accordion-header" id="heading${index}">
+      <button class="accordion-button d-flex align-items-center gap-3 ${index !== 0 ? 'collapsed' : ''}" type="button"
+              data-bs-toggle="collapse" data-bs-target="#collapse${index}"
+              aria-expanded="${index === 0}" aria-controls="collapse${index}">
+        <img src="${user.image}" alt="${user.name}" class="rounded-circle border border-secondary shadow-sm"
+             width="70" height="70" style="object-fit: cover;">
+        <span class="fw-semibold">${user.name}</span>
+      </button>
+    </h2>
+    <div id="collapse${index}" class="accordion-collapse collapse ${index === 0 ? 'show' : ''}"
+         aria-labelledby="heading${index}" data-bs-parent="#userAccordion">
+      <div class="accordion-body">
+        <p>${user.description}</p>
+      </div>
+    </div>
+  `;
+  accordionContainer.appendChild(item);
+});
+</script>
+
+</body>
+</html>
